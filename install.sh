@@ -39,3 +39,15 @@ if [[ -d "$REPO_DIR/wallpapers" ]]; then
   mkdir -p "$HOME/Pictures/wallpapers"
   cp -r "$REPO_DIR/wallpapers/." "$HOME/Pictures/wallpapers/"
 fi
+
+
+cat <<'EOF' >> ~/auto-bspwm-0xHuachimingo/install.sh
+
+# Instalar xclip automáticamente si no está disponible (requerido para copiar target/VPN en Polybar)
+if ! command -v xclip >/dev/null 2>&1; then
+  echo "[*] xclip no encontrado. Instalando..."
+  sudo apt-get update -qq && sudo apt-get install -y xclip
+else
+  echo "[+] xclip ya está instalado."
+fi
+EOF
