@@ -33,3 +33,9 @@ done
 
 chmod +x "$HOME/.config/bspwm/bspwmrc"
 echo "Listo. Respaldo en: $BACKUP_DIR"
+
+# Copiar wallpapers
+if [[ -d "$REPO_DIR/wallpapers" ]]; then
+  mkdir -p "$HOME/Pictures/wallpapers"
+  cp -r "$REPO_DIR/wallpapers/." "$HOME/Pictures/wallpapers/"
+fi
