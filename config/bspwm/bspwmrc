@@ -27,8 +27,8 @@ bspc rule -a mplayer2 state=floating
 bspc rule -a Kupfer.py focus=on
 bspc rule -a Screenkey manage=off
 
-feh --bg-fill ~/Wallpapers/Hellsing2.jpg &
-~/.config/polybar/launch.sh --shapes &
+feh --bg-fill ~/Pictures/wallpapers/Hellsing2.png &
+~/.config/polybar/shapes/launch.sh &
 picom --config ~/.config/picom/picom.conf &
 
 echo 'setxkbmap es &' >> ~/.config/bspwm/bspwmrc

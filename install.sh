@@ -137,13 +137,12 @@ fc-cache -fv >/dev/null 2>&1 || true
 mkdir -p "$BACKUP_DIR" "$HOME/.config" "$HOME/.config/bin"
 
 missing=0
-for d in bspwm sxhkd kitty polybar rofi fastfetch picom bin; do
+for d in bspwm sxhkd kitty polybar rofi fastfetch picom; do
   if [[ -d "$REPO_DIR/config/$d" ]]; then
     if [[ -e "$HOME/.config/$d" || -L "$HOME/.config/$d" ]]; then
       mv "$HOME/.config/$d" "$BACKUP_DIR/"
     fi
     cp -r "$REPO_DIR/config/$d" "$HOME/.config/"
-    find "$HOME/.config/$d" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
     ok "Configurado: ~/.config/$d"
   else
     warn "Falta en el repo: config/$d"
@@ -151,14 +150,32 @@ for d in bspwm sxhkd kitty polybar rofi fastfetch picom bin; do
   fi
 done
 
-[[ -f "$HOME/.config/bspwm/bspwmrc" ]] && chmod +x "$HOME/.config/bspwm/bspwmrc"
-[[ -f "$HOME/.config/polybar/launch.sh" ]] && chmod +x "$HOME/.config/polybar/launch.sh"
-[[ -f "$HOME/.config/polybar/shapes/launch.sh" ]] && chmod +x "$HOME/.config/polybar/shapes/launch.sh"
+# Permisos de ejecución (incluye scripts sin extensión .sh)
+if [[ -f "$HOME/.config/bspwm/bspwmrc" ]]; then
+  chmod +x "$HOME/.config/bspwm/bspwmrc"
+fi
+if [[ -d "$HOME/.config/bspwm/scripts" ]]; then
+  find "$HOME/.config/bspwm/scripts" -type f -exec chmod +x {} +
+fi
+if [[ -f "$HOME/.config/polybar/shapes/launch.sh" ]]; then
+  chmod +x "$HOME/.config/polybar/shapes/launch.sh"
+fi
+if [[ -f "$HOME/.config/polybar/shapes/preview.sh" ]]; then
+  chmod +x "$HOME/.config/polybar/shapes/preview.sh"
+fi
+if [[ -d "$HOME/.config/polybar/shapes/scripts" ]]; then
+  find "$HOME/.config/polybar/shapes/scripts" -maxdepth 1 -type f ! -name "target" -exec chmod +x {} +
+fi
 
-# Archivo target compartido entre usuario y root
+# Archivos target compartidos entre usuario y root
 touch "$HOME/.config/bin/target"
 sudo mkdir -p /root/.config/bin
 sudo ln -sf "$HOME/.config/bin/target" /root/.config/bin/target
+if [[ -d "$HOME/.config/polybar/shapes/scripts" ]]; then
+  touch "$HOME/.config/polybar/shapes/scripts/target"
+  sudo mkdir -p /root/.config/polybar/shapes/scripts
+  sudo ln -sf "$HOME/.config/polybar/shapes/scripts/target" /root/.config/polybar/shapes/scripts/target
+fi
 
 # 5. Dotfiles de Zsh
 for f in .zshrc .p10k.zsh; do
@@ -200,7 +217,7 @@ fi
 
 echo ""
 if [[ "$missing" -eq 1 ]]; then
-  warn "Instalación terminada con archivos faltantes en el repo (revisa los avisos [!] arriba)."
+  warn "Instalación terminada con carpetas faltantes en el repo (revisa los avisos [!] arriba)."
 else
   ok "Entorno Alucard desplegado al 100% desde config/."
 fi

@@ -225,3 +225,27 @@ function rmk(){
 	scrub -p dod $1
 	shred -zun 10 -v $1
 }
+
+# Resaltado Alucard: solo comandos válidos en blanco
+if (( ! $+ZSH_HIGHLIGHT_STYLES )) && [[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+  source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
+if (( $+ZSH_HIGHLIGHT_STYLES )); then
+  ZSH_HIGHLIGHT_STYLES[command]='fg=white,bold'
+  ZSH_HIGHLIGHT_STYLES[builtin]='fg=white,bold'
+  ZSH_HIGHLIGHT_STYLES[function]='fg=white,bold'
+  ZSH_HIGHLIGHT_STYLES[alias]='fg=white,bold'
+  ZSH_HIGHLIGHT_STYLES[precommand]='fg=white'
+  ZSH_HIGHLIGHT_STYLES[arg0]='fg=white'
+  ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#ff4d4d,bold'
+  ZSH_HIGHLIGHT_STYLES[path]='fg=#d8cece,underline'
+  ZSH_HIGHLIGHT_STYLES[path_prefix]='fg=#9e8f92'
+  ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#e09f9f'
+  ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#e09f9f'
+  ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=#e09f9f'
+  ZSH_HIGHLIGHT_STYLES[option]='fg=#d62828'
+  ZSH_HIGHLIGHT_STYLES[redirection]='fg=#d62828'
+  ZSH_HIGHLIGHT_STYLES[commandseparator]='fg=#8f7a7e'
+  ZSH_HIGHLIGHT_STYLES[globbing]='fg=#c96a6a'
+  ZSH_HIGHLIGHT_STYLES[comment]='fg=#6e5d61'
+fi
