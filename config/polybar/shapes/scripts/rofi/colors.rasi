@@ -1,0 +1,7 @@
+* {
+bg:    #121011FF;
+bg1:   #1C1517FF;
+bg2:   #5C1118FF;
+bg3:   #D62828FF;
+fg:    #F2ECECFF;
+}

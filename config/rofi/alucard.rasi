@@ -1,0 +1,35 @@
+* {
+    bg:      #121011;
+    bg-alt:  #1f181a;
+    fg:      #f2ecec;
+    red:     #d62828;
+    amber:   #d49b35;
+    background-color: @bg;
+    text-color: @fg;
+}
+window {
+    width: 35%;
+    border: 2px;
+    border-color: @red;
+    border-radius: 8px;
+    padding: 12px;
+}
+inputbar {
+    children: [prompt, entry];
+    background-color: @bg-alt;
+    padding: 8px;
+    border-radius: 6px;
+}
+prompt {
+    text-color: @red;
+    padding: 0 8px 0 0;
+}
+listview {
+    lines: 7;
+    margin: 10px 0 0 0;
+}
+element selected {
+    background-color: @red;
+    text-color: #ffffff;
+    border-radius: 4px;
+}

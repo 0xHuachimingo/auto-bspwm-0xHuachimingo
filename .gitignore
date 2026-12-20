@@ -1,0 +1,5 @@
+*.bak*
+*.tmp
+*.old
+*.log
+.DS_Store
