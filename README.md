@@ -6,9 +6,6 @@
 
 Instalador automatizado de mi entorno **bspwm** con estética **Alucard** (oscuro/rojo), diseñado específicamente para **Kali Linux**.
 
-## Vista previa
-
-![Preview](assets/preview.png)
 
 ## Qué incluye
 * **bspwm + sxhkd** — gestor de ventanas en mosaico y atajos de teclado.
@@ -30,9 +27,7 @@ chmod +x install.sh
 
 ```text
 auto-bspwm-0xHuachimingo/
-├── assets/       # Capturas para la vista previa
 ├── config/       # Dotfiles (bspwm, sxhkd, kitty, polybar, rofi, fastfetch, .zshrc, .p10k.zsh)
-├── fonts/        # Fuentes / Nerd Fonts
 ├── wallpapers/   # Fondos de pantalla
 ├── .gitignore
 ├── install.sh
