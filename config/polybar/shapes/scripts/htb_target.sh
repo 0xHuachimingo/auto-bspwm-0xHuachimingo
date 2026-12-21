@@ -1,13 +1,15 @@
-#!/bin/bash
+#!/usr/bin/env bash
+TARGET_FILE="$HOME/.config/polybar/shapes/scripts/target"
 
-target_file="$HOME/.config/bin/target"
-ip_target=$(awk '{print $1}' "$target_file" 2>/dev/null)
-name_target=$(awk '{$1=""; print $0}' "$target_file" 2>/dev/null | xargs)
-
-if [[ -n "$ip_target" && -n "$name_target" ]]; then
-    echo "%{F#d62828}%{F#f2ecec} $ip_target - $name_target "
-elif [[ -n "$ip_target" ]]; then
-    echo "%{F#d62828}%{F#f2ecec} $ip_target "
+if [[ -s "$TARGET_FILE" ]]; then
+  read -r ip_address machine_name < "$TARGET_FILE" || true
+  if [[ -n "${ip_address:-}" && -n "${machine_name:-}" ]]; then
+    echo "$ip_address - $machine_name"
+  elif [[ -n "${ip_address:-}" ]]; then
+    echo "$ip_address"
+  else
+    echo "No target"
+  fi
 else
-    echo "%{F#d62828}%{u-}%{F#f2ecec} No target "
+  echo "No target"
 fi
