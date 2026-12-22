@@ -249,3 +249,25 @@ if (( $+ZSH_HIGHLIGHT_STYLES )); then
   ZSH_HIGHLIGHT_STYLES[globbing]='fg=#c96a6a'
   ZSH_HIGHLIGHT_STYLES[comment]='fg=#6e5d61'
 fi
+
+# === Alucard command highlighting: comandos en rojo, todo lo demás en blanco ===
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[default]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[command]='fg=#e63946,bold'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=#e63946,bold'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=#e63946,bold'
+ZSH_HIGHLIGHT_STYLES[function]='fg=#e63946,bold'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=#e63946,bold'
+ZSH_HIGHLIGHT_STYLES[arg0]='fg=#e63946,bold'
+ZSH_HIGHLIGHT_STYLES[commandseparator]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[redirection]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[path]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[path_prefix]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument]='fg=#f2ecec'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#f2ecec,underline'
