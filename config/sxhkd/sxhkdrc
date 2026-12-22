@@ -19,9 +19,14 @@ super + Escape
 #
 
 # quit/restart bspwm
-super + alt + {q,r}
-	bspc {quit,wm -r}
+super + alt + r
+	bspc wm -r
 
+# Confirm before quitting bspwm (avoids accidental logout)
+super + alt + q
+	choice=$(printf 'No
+Sí' | rofi -dmenu -p 'Salir de bspwm?' 2>/dev/null || printf 'No
+Sí' | dmenu -p 'Salir de bspwm?' 2>/dev/null); [ "$choice" = "Sí" ] && bspc quit
 # close and kill
 super + {_,shift + }w
 	bspc node -{c,k}
@@ -154,3 +159,35 @@ ctrl + shift + m
 
 ctrl + @Print
 	flameshot gui
+
+# === Pentest / ergonomics additions (Alucard setup) ===
+# Cancel preselection (shorter than super+ctrl+shift+space)
+super + ctrl + Escape
+	bspc query -N -d | xargs -I id -n 1 bspc node id -p cancel
+
+# Toggle Polybar visibility (clean screenshots / logs)
+super + shift + p
+	pkill -USR1 -x polybar || ~/.config/polybar/shapes/launch.sh &
+
+# Open Kitty directly in pentest workspace
+super + shift + Return
+	mkdir -p "$HOME/pentest" && /usr/bin/kitty -d "$HOME/pentest"
+
+# Copy active VPN IP (tun0) or fallback local IP to clipboard
+super + shift + v
+	ip=$(ip -4 -o addr show dev tun0 2>/dev/null | awk '{print $4}' | cut -d/ -f1); \
+	[ -z "$ip" ] && ip=$(hostname -I | awk '{print $1}'); \
+	printf '%s' "$ip" | xclip -selection clipboard 2>/dev/null || printf '%s' "$ip" | xsel -b 2>/dev/null
+
+# Copy current target from polybar target file to clipboard
+super + shift + t
+	t=$(cat "$HOME/.config/polybar/shapes/scripts/target" 2>/dev/null | tr -d '\n'); \
+	[ -n "$t" ] && (printf '%s' "$t" | xclip -selection clipboard 2>/dev/null || printf '%s' "$t" | xsel -b 2>/dev/null)
+
+# Media keys fallback alongside ctrl+shift+{Up,Down,m}
+XF86AudioRaiseVolume
+	pamixer --increase 5
+
+XF86AudioLowerVolume
+	pamixer --decrease 5
+
