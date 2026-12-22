@@ -24,7 +24,9 @@ super + alt + r
 
 # Confirm before quitting bspwm (avoids accidental logout)
 super + alt + q
-	choice=$(printf 'No
+	/home/kali/.local/bin/bspwm-quit-confirm.sh
+Si" | rofi -dmenu -i -p "Salir de bspwm?") ;; *) sel=$(printf "No
+Si" | dmenu -i -p "Salir de bspwm?") ;; esac; case "$sel" in Si|Sí|Yes) bspc quit ;; esac; else bspc quit; fi' >>/tmp/sxhkd-quit.log 2>&1
 Sí' | rofi -dmenu -p 'Salir de bspwm?' 2>/dev/null || printf 'No
 Sí' | dmenu -p 'Salir de bspwm?' 2>/dev/null); [ "$choice" = "Sí" ] && bspc quit
 # close and kill
@@ -72,12 +74,12 @@ super + {_,shift + }c
 	bspc node -f {next,prev}.local.!hidden.window
 
 # focus the next/previous desktop in the current monitor
-super + bracket{left,right}
-	bspc desktop -f {prev,next}.local
+# super + bracket{left,right}
+# 	bspc desktop -f {prev,next}.local
 
 # focus the last node/desktop
-super + {grave,Tab}
-	bspc {node,desktop} -f last
+# super + {grave,Tab}
+# 	bspc {node,desktop} -f last
 
 # focus the older or newer node in the focus history
 super + {o,i}
